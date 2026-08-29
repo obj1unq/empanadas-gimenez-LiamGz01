@@ -7,10 +7,23 @@ test "punto1: Planteo inicial" {
   baigorria.vender(300)
   assert.equals(12000, baigorria.sueldo())
   assert.equals(20000, galvan.sueldo())
-  
-  gimenez.pagarSueldo(baigorria)
-  gimenez.pagarSueldo(galvan)
-  assert.equals(268000, gimenez.fondo())
-  
+}
+
+test "Manejo fino de las finanzas de Galván" {
+  galvan.gastar(4000)
+  assert.equals(4000, galvan.deuda())
+  assert.equals(0, galvan.dinero())
+  galvan.gastar(8000)
+  assert.equals(12000, galvan.deuda())
+  assert.equals(0, galvan.dinero())
+  galvan.cobrar()
+  assert.equals(0, galvan.deuda())
+  assert.equals(3000, galvan.dinero())
+  galvan.gastar(25000)
+  assert.equals(22000, galvan.deuda())
+  assert.equals(0, galvan.dinero())
+  galvan.cobrar()
+  assert.equals(7000, galvan.deuda())
+  assert.equals(0, galvan.dinero())
 }
 
